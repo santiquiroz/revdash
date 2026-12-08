@@ -22,7 +22,7 @@ leídos en la moto; señales todavía sin medir.
 | 12 | blanco/verde claro |  |  |  | color: anotado en la moto |
 | 13 | blanco/amarillo |  |  |  | color: anotado en la moto |
 | 14 | blanco/azul |  |  |  | color: anotado en la moto |
-| 15 | naranja (tono por confirmar) |  |  |  | color: anotado en la moto |
+| 15 | naranja |  |  |  | color: anotado en la moto |
 | 16 | — (tapón, sin cable) | — | — | — | color: anotado en la moto |
 | 17 | gris/verde |  |  |  | color: anotado en la moto |
 | 18 | amarillo/negro |  |  |  | color: anotado en la moto |
