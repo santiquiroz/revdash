@@ -32,13 +32,28 @@ leídos en la moto; señales todavía sin medir.
 Colores como `base/raya`. En el par 07/08 falta anotar cuál cable tiene base
 negra y cuál base blanca.
 
+No hay un estándar universal de colores por función: ISO 6722-1 y DIN 72551
+solo definen el cable, no qué significa cada color. TVS publica su código de
+colores por modelo en el manual de servicio (el de la RTR 160 4V FI BS-VI trae
+un índice de colores y el diagrama eléctrico); la convención japonesa (Honda:
+verde = masa, rojo = batería) no sirve para asignar señales aquí sin medir.
+
 ## Conector (foto y numeración, vista desde el lado de los cables)
 
 - Conector del lado del mazo (terminales hembra), 20 vías en dos filas de 10,
   15 cables y 5 tapones (06, 09, 11, 16, 20).
-- La carcasa marca `33472-2001`: probablemente Molex MX150 sellado de 20
-  posiciones. Falta confirmarlo contra la hoja de datos de Molex. Si se
-  confirma, la contraparte permite un adaptador enchufable sin cortar el mazo.
+- La carcasa marca `33472-2001`: receptáculo Molex MX150 sellado, doble fila,
+  20 circuitos, polarización A, paso 3.50 mm, sellado con mat-seal integral
+  ([hoja de datos](https://www.farnell.com/datasheets/1717869.pdf),
+  [RS Colombia](https://co.rs-online.com/product/molex-incorporated/33472-2001/70374545/),
+  unos US$4-5 la carcasa).
+- Contraparte para un adaptador enchufable sin cortar el mazo: carcasa macho
+  `33482-2001` ("mates with 33472",
+  [hoja de datos](https://datasheets.ibselectronics.com/33482-2001-Molex-datasheet-13770240.pdf)).
+  Terminales MX150: hembra series 33001/33012, macho 33000/33011; tapón de
+  cavidad `34345-0001`. Antes de pedir, confirmar en la hoja de datos qué
+  terminal corresponde al calibre del cable y mirar qué tiene el tablero
+  (header en PCB o cola con `33482`).
 - Terminales limpios, sin corrosión visible (2026-12-08): la falla del tablero
   original no parece estar en este conector.
 
@@ -70,9 +85,9 @@ la punta abre el terminal hembra y crea un falso contacto.
 
 ## Bus de datos
 
-- Tipo (CAN / K-line / UART / ninguno): probable CAN; ver
-  [hallazgos-can-2026-11-02.md](hallazgos-can-2026-11-02.md). Sin medir en
-  este conector.
+- Tipo (CAN / K-line / UART / ninguno): CAN 11 bits a 500 kbit/s confirmado
+  en el puerto OBD ([hallazgos-can-2026-11-02.md](hallazgos-can-2026-11-02.md)).
+  Falta confirmar que llega a este conector.
 - Pines: candidatos 07 y 08 (par trenzado). Por confirmar: unos 2.5 V cada uno
   con llave ON y 60 o 120 Ω entre ellos con la batería desconectada.
 - Velocidad / baudios: pendiente.
@@ -108,7 +123,9 @@ Sin medir; no se usan como evidencia.
   batería desconectada, resistencia a masa y entre 07 y 08.
 - Prueba con un bombillo de 21 W en cada alimentación de 12 V: un falso
   contacto por humedad marca 12 V en vacío y cae con carga.
-- Confirmar el número de parte del conector (Molex MX150 33472-2001).
+- Conseguir el manual de servicio de la RTR 160 4V FI BS-VI (concesionario
+  TVS o copia comprada): su diagrama eléctrico confirmaría el pinout y el
+  código de colores sin mapear a mano.
 - Identificar señales sin evidencia suficiente.
 - Exportar capturas útiles como PNG a `docs/fase0/img/`.
 - Confirmar combustible, ABS, RPM, modo y botones.
